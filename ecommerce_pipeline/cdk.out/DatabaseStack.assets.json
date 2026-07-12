@@ -1,0 +1,19 @@
+{
+  "version": "36.0.0",
+  "files": {
+    "869611ecdaea9eb98411565b46ab14df25b01ddd26c5005df86eabe7369b01bb": {
+      "source": {
+        "path": "DatabaseStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-current_region": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "869611ecdaea9eb98411565b46ab14df25b01ddd26c5005df86eabe7369b01bb.json",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

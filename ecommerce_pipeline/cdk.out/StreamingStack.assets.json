@@ -1,0 +1,19 @@
+{
+  "version": "36.0.0",
+  "files": {
+    "f9aea3a4292a5b5a6fa60134d4d0bf62ff03e7674e490a1c081b4c0794586ad8": {
+      "source": {
+        "path": "StreamingStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-current_region": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "f9aea3a4292a5b5a6fa60134d4d0bf62ff03e7674e490a1c081b4c0794586ad8.json",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

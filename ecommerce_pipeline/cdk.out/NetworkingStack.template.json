@@ -1,0 +1,1532 @@
+{
+ "Resources": {
+  "EcommerceVpc78AAEAE5": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/Resource"
+   }
+  },
+  "EcommerceVpcPublicSubnet1SubnetB145D7E5": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      0,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.0.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc/PublicSubnet1"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PublicSubnet1/Subnet"
+   }
+  },
+  "EcommerceVpcPublicSubnet1RouteTableD5A03AE0": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc/PublicSubnet1"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PublicSubnet1/RouteTable"
+   }
+  },
+  "EcommerceVpcPublicSubnet1RouteTableAssociationB630962B": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "EcommerceVpcPublicSubnet1RouteTableD5A03AE0"
+    },
+    "SubnetId": {
+     "Ref": "EcommerceVpcPublicSubnet1SubnetB145D7E5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PublicSubnet1/RouteTableAssociation"
+   }
+  },
+  "EcommerceVpcPublicSubnet1DefaultRoute072E30F5": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "EcommerceVpcIGW880FA066"
+    },
+    "RouteTableId": {
+     "Ref": "EcommerceVpcPublicSubnet1RouteTableD5A03AE0"
+    }
+   },
+   "DependsOn": [
+    "EcommerceVpcVPCGWDA085CCE"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PublicSubnet1/DefaultRoute"
+   }
+  },
+  "EcommerceVpcPublicSubnet1EIP780973CA": {
+   "Type": "AWS::EC2::EIP",
+   "Properties": {
+    "Domain": "vpc",
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc/PublicSubnet1"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PublicSubnet1/EIP"
+   }
+  },
+  "EcommerceVpcPublicSubnet1NATGatewayD5FD7E84": {
+   "Type": "AWS::EC2::NatGateway",
+   "Properties": {
+    "AllocationId": {
+     "Fn::GetAtt": [
+      "EcommerceVpcPublicSubnet1EIP780973CA",
+      "AllocationId"
+     ]
+    },
+    "SubnetId": {
+     "Ref": "EcommerceVpcPublicSubnet1SubnetB145D7E5"
+    },
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc/PublicSubnet1"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ]
+   },
+   "DependsOn": [
+    "EcommerceVpcPublicSubnet1DefaultRoute072E30F5",
+    "EcommerceVpcPublicSubnet1RouteTableAssociationB630962B"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PublicSubnet1/NATGateway"
+   }
+  },
+  "EcommerceVpcPublicSubnet2SubnetE5A084B1": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      1,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.1.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc/PublicSubnet2"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PublicSubnet2/Subnet"
+   }
+  },
+  "EcommerceVpcPublicSubnet2RouteTableE414BF62": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc/PublicSubnet2"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PublicSubnet2/RouteTable"
+   }
+  },
+  "EcommerceVpcPublicSubnet2RouteTableAssociation3662D2EB": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "EcommerceVpcPublicSubnet2RouteTableE414BF62"
+    },
+    "SubnetId": {
+     "Ref": "EcommerceVpcPublicSubnet2SubnetE5A084B1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PublicSubnet2/RouteTableAssociation"
+   }
+  },
+  "EcommerceVpcPublicSubnet2DefaultRoute3C194132": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "EcommerceVpcIGW880FA066"
+    },
+    "RouteTableId": {
+     "Ref": "EcommerceVpcPublicSubnet2RouteTableE414BF62"
+    }
+   },
+   "DependsOn": [
+    "EcommerceVpcVPCGWDA085CCE"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PublicSubnet2/DefaultRoute"
+   }
+  },
+  "EcommerceVpcPrivateSubnet1SubnetED9BECA1": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      0,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.2.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc/PrivateSubnet1"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PrivateSubnet1/Subnet"
+   }
+  },
+  "EcommerceVpcPrivateSubnet1RouteTableB6B97B89": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc/PrivateSubnet1"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PrivateSubnet1/RouteTable"
+   }
+  },
+  "EcommerceVpcPrivateSubnet1RouteTableAssociation349E4465": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "EcommerceVpcPrivateSubnet1RouteTableB6B97B89"
+    },
+    "SubnetId": {
+     "Ref": "EcommerceVpcPrivateSubnet1SubnetED9BECA1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PrivateSubnet1/RouteTableAssociation"
+   }
+  },
+  "EcommerceVpcPrivateSubnet1DefaultRouteE32A0075": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "EcommerceVpcPublicSubnet1NATGatewayD5FD7E84"
+    },
+    "RouteTableId": {
+     "Ref": "EcommerceVpcPrivateSubnet1RouteTableB6B97B89"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PrivateSubnet1/DefaultRoute"
+   }
+  },
+  "EcommerceVpcPrivateSubnet2Subnet046F3A4A": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      1,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.3.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc/PrivateSubnet2"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PrivateSubnet2/Subnet"
+   }
+  },
+  "EcommerceVpcPrivateSubnet2RouteTable385A1511": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc/PrivateSubnet2"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PrivateSubnet2/RouteTable"
+   }
+  },
+  "EcommerceVpcPrivateSubnet2RouteTableAssociation3FC0D9BE": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "EcommerceVpcPrivateSubnet2RouteTable385A1511"
+    },
+    "SubnetId": {
+     "Ref": "EcommerceVpcPrivateSubnet2Subnet046F3A4A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PrivateSubnet2/RouteTableAssociation"
+   }
+  },
+  "EcommerceVpcPrivateSubnet2DefaultRouteC117F6B9": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "EcommerceVpcPublicSubnet1NATGatewayD5FD7E84"
+    },
+    "RouteTableId": {
+     "Ref": "EcommerceVpcPrivateSubnet2RouteTable385A1511"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/PrivateSubnet2/DefaultRoute"
+   }
+  },
+  "EcommerceVpcIsolatedSubnet1Subnet9D1A3C46": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      0,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.4.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc/IsolatedSubnet1"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/IsolatedSubnet1/Subnet"
+   }
+  },
+  "EcommerceVpcIsolatedSubnet1RouteTableD1B42712": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc/IsolatedSubnet1"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/IsolatedSubnet1/RouteTable"
+   }
+  },
+  "EcommerceVpcIsolatedSubnet1RouteTableAssociation7982DF1B": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "EcommerceVpcIsolatedSubnet1RouteTableD1B42712"
+    },
+    "SubnetId": {
+     "Ref": "EcommerceVpcIsolatedSubnet1Subnet9D1A3C46"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/IsolatedSubnet1/RouteTableAssociation"
+   }
+  },
+  "EcommerceVpcIsolatedSubnet2Subnet7EDDB8A8": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      1,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.5.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc/IsolatedSubnet2"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/IsolatedSubnet2/Subnet"
+   }
+  },
+  "EcommerceVpcIsolatedSubnet2RouteTable3AEE4D1E": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc/IsolatedSubnet2"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/IsolatedSubnet2/RouteTable"
+   }
+  },
+  "EcommerceVpcIsolatedSubnet2RouteTableAssociation8CB982E5": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "EcommerceVpcIsolatedSubnet2RouteTable3AEE4D1E"
+    },
+    "SubnetId": {
+     "Ref": "EcommerceVpcIsolatedSubnet2Subnet7EDDB8A8"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/IsolatedSubnet2/RouteTableAssociation"
+   }
+  },
+  "EcommerceVpcIGW880FA066": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "Name",
+      "Value": "NetworkingStack/EcommerceVpc"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/IGW"
+   }
+  },
+  "EcommerceVpcVPCGWDA085CCE": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "EcommerceVpcIGW880FA066"
+    },
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/VPCGW"
+   }
+  },
+  "EcommerceVpcRestrictDefaultSecurityGroupCustomResource07FE5724": {
+   "Type": "Custom::VpcRestrictDefaultSG",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E",
+      "Arn"
+     ]
+    },
+    "DefaultSecurityGroupId": {
+     "Fn::GetAtt": [
+      "EcommerceVpc78AAEAE5",
+      "DefaultSecurityGroup"
+     ]
+    },
+    "Account": {
+     "Ref": "AWS::AccountId"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/RestrictDefaultSecurityGroupCustomResource/Default"
+   }
+  },
+  "EcommerceVpcS3EndpointF0B68CB5": {
+   "Type": "AWS::EC2::VPCEndpoint",
+   "Properties": {
+    "RouteTableIds": [
+     {
+      "Ref": "EcommerceVpcPrivateSubnet1RouteTableB6B97B89"
+     },
+     {
+      "Ref": "EcommerceVpcPrivateSubnet2RouteTable385A1511"
+     },
+     {
+      "Ref": "EcommerceVpcIsolatedSubnet1RouteTableD1B42712"
+     },
+     {
+      "Ref": "EcommerceVpcIsolatedSubnet2RouteTable3AEE4D1E"
+     }
+    ],
+    "ServiceName": {
+     "Fn::Join": [
+      "",
+      [
+       "com.amazonaws.",
+       {
+        "Ref": "AWS::Region"
+       },
+       ".s3"
+      ]
+     ]
+    },
+    "VpcEndpointType": "Gateway",
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/S3Endpoint/Resource"
+   }
+  },
+  "EcommerceVpcDynamoDbEndpointBFFC7B03": {
+   "Type": "AWS::EC2::VPCEndpoint",
+   "Properties": {
+    "RouteTableIds": [
+     {
+      "Ref": "EcommerceVpcPrivateSubnet1RouteTableB6B97B89"
+     },
+     {
+      "Ref": "EcommerceVpcPrivateSubnet2RouteTable385A1511"
+     }
+    ],
+    "ServiceName": {
+     "Fn::Join": [
+      "",
+      [
+       "com.amazonaws.",
+       {
+        "Ref": "AWS::Region"
+       },
+       ".dynamodb"
+      ]
+     ]
+    },
+    "VpcEndpointType": "Gateway",
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/EcommerceVpc/DynamoDbEndpoint/Resource"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ],
+    "Policies": [
+     {
+      "PolicyName": "Inline",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": [
+          "ec2:AuthorizeSecurityGroupIngress",
+          "ec2:AuthorizeSecurityGroupEgress",
+          "ec2:RevokeSecurityGroupIngress",
+          "ec2:RevokeSecurityGroupEgress"
+         ],
+         "Resource": [
+          {
+           "Fn::Join": [
+            "",
+            [
+             "arn:",
+             {
+              "Ref": "AWS::Partition"
+             },
+             ":ec2:",
+             {
+              "Ref": "AWS::Region"
+             },
+             ":",
+             {
+              "Ref": "AWS::AccountId"
+             },
+             ":security-group/",
+             {
+              "Fn::GetAtt": [
+               "EcommerceVpc78AAEAE5",
+               "DefaultSecurityGroup"
+              ]
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "ee7de53d64cc9d6248fa6aa550f92358f6c907b5efd6f3298aeab1b5e7ea358a.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "__entrypoint__.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0",
+      "Arn"
+     ]
+    },
+    "Runtime": {
+     "Fn::FindInMap": [
+      "LatestNodeRuntimeMap",
+      {
+       "Ref": "AWS::Region"
+      },
+      "value"
+     ]
+    },
+    "Description": "Lambda function for removing all inbound/outbound rules from the VPC default security group"
+   },
+   "DependsOn": [
+    "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.ee7de53d64cc9d6248fa6aa550f92358f6c907b5efd6f3298aeab1b5e7ea358a",
+    "aws:asset:property": "Code"
+   }
+  },
+  "LambdaSecurityGroup0BD9FC99": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for Lambda functions",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/LambdaSecurityGroup/Resource"
+   }
+  },
+  "RdsSecurityGroup632A77E4": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for RDS PostgreSQL - inbound from Lambda only",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "255.255.255.255/32",
+      "Description": "Disallow all traffic",
+      "FromPort": 252,
+      "IpProtocol": "icmp",
+      "ToPort": 86
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "VpcId": {
+     "Ref": "EcommerceVpc78AAEAE5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/RdsSecurityGroup/Resource"
+   }
+  },
+  "RdsSecurityGroupfromNetworkingStackLambdaSecurityGroupC5D75F155432CE1FF76F": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Allow PostgreSQL from Lambda security group only",
+    "FromPort": 5432,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "RdsSecurityGroup632A77E4",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "LambdaSecurityGroup0BD9FC99",
+      "GroupId"
+     ]
+    },
+    "ToPort": 5432
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/RdsSecurityGroup/from NetworkingStackLambdaSecurityGroupC5D75F15:5432"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/32RwW7CMBBEv4W747ZQqWeKEMqhbZRUXCvHWcJCsrbsNShC/HudkJKqh552djSy3o7n8un5RT7O1NknujomDZbyUrDSRxGtL9BzedlaLVY72mYrkYWyQV2EkoB7b1K5CQyfqmxg8idv6b3RqBgN3cO9WKdZP94VbxTDWXUic3iKcno4JQYX9U/gRjJuS46o+xaIxehE2DVV1iDxGL2vBejgkLuNM8EOlP8aKdUOvL+KHLwJTkfg4Nm00xoP+aXflLVI9Z9U5swJK3CvyoOINQDHdusht6OPwDYMnCtDFfb1XEXW8d7QwyL+jFzMDh4xcYEYW5D5bX4Dcsv76LUBAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "NetworkingStack/CDKMetadata/Default"
+   },
+   "Condition": "CDKMetadataAvailable"
+  }
+ },
+ "Mappings": {
+  "LatestNodeRuntimeMap": {
+   "af-south-1": {
+    "value": "nodejs20.x"
+   },
+   "ap-east-1": {
+    "value": "nodejs20.x"
+   },
+   "ap-northeast-1": {
+    "value": "nodejs20.x"
+   },
+   "ap-northeast-2": {
+    "value": "nodejs20.x"
+   },
+   "ap-northeast-3": {
+    "value": "nodejs20.x"
+   },
+   "ap-south-1": {
+    "value": "nodejs20.x"
+   },
+   "ap-south-2": {
+    "value": "nodejs20.x"
+   },
+   "ap-southeast-1": {
+    "value": "nodejs20.x"
+   },
+   "ap-southeast-2": {
+    "value": "nodejs20.x"
+   },
+   "ap-southeast-3": {
+    "value": "nodejs20.x"
+   },
+   "ap-southeast-4": {
+    "value": "nodejs20.x"
+   },
+   "ca-central-1": {
+    "value": "nodejs20.x"
+   },
+   "cn-north-1": {
+    "value": "nodejs18.x"
+   },
+   "cn-northwest-1": {
+    "value": "nodejs18.x"
+   },
+   "eu-central-1": {
+    "value": "nodejs20.x"
+   },
+   "eu-central-2": {
+    "value": "nodejs20.x"
+   },
+   "eu-north-1": {
+    "value": "nodejs20.x"
+   },
+   "eu-south-1": {
+    "value": "nodejs20.x"
+   },
+   "eu-south-2": {
+    "value": "nodejs20.x"
+   },
+   "eu-west-1": {
+    "value": "nodejs20.x"
+   },
+   "eu-west-2": {
+    "value": "nodejs20.x"
+   },
+   "eu-west-3": {
+    "value": "nodejs20.x"
+   },
+   "il-central-1": {
+    "value": "nodejs20.x"
+   },
+   "me-central-1": {
+    "value": "nodejs20.x"
+   },
+   "me-south-1": {
+    "value": "nodejs20.x"
+   },
+   "sa-east-1": {
+    "value": "nodejs20.x"
+   },
+   "us-east-1": {
+    "value": "nodejs20.x"
+   },
+   "us-east-2": {
+    "value": "nodejs20.x"
+   },
+   "us-west-1": {
+    "value": "nodejs20.x"
+   },
+   "us-west-2": {
+    "value": "nodejs20.x"
+   }
+  }
+ },
+ "Outputs": {
+  "VpcId": {
+   "Value": {
+    "Ref": "EcommerceVpc78AAEAE5"
+   }
+  },
+  "VpcCidr": {
+   "Value": {
+    "Fn::GetAtt": [
+     "EcommerceVpc78AAEAE5",
+     "CidrBlock"
+    ]
+   }
+  },
+  "ExportsOutputRefEcommerceVpcIsolatedSubnet1Subnet9D1A3C46E68F132F": {
+   "Value": {
+    "Ref": "EcommerceVpcIsolatedSubnet1Subnet9D1A3C46"
+   },
+   "Export": {
+    "Name": "NetworkingStack:ExportsOutputRefEcommerceVpcIsolatedSubnet1Subnet9D1A3C46E68F132F"
+   }
+  },
+  "ExportsOutputRefEcommerceVpcIsolatedSubnet2Subnet7EDDB8A80B6FB103": {
+   "Value": {
+    "Ref": "EcommerceVpcIsolatedSubnet2Subnet7EDDB8A8"
+   },
+   "Export": {
+    "Name": "NetworkingStack:ExportsOutputRefEcommerceVpcIsolatedSubnet2Subnet7EDDB8A80B6FB103"
+   }
+  },
+  "ExportsOutputFnGetAttRdsSecurityGroup632A77E4GroupId9D343172": {
+   "Value": {
+    "Fn::GetAtt": [
+     "RdsSecurityGroup632A77E4",
+     "GroupId"
+    ]
+   },
+   "Export": {
+    "Name": "NetworkingStack:ExportsOutputFnGetAttRdsSecurityGroup632A77E4GroupId9D343172"
+   }
+  },
+  "ExportsOutputRefEcommerceVpcPrivateSubnet1SubnetED9BECA1771DC8EC": {
+   "Value": {
+    "Ref": "EcommerceVpcPrivateSubnet1SubnetED9BECA1"
+   },
+   "Export": {
+    "Name": "NetworkingStack:ExportsOutputRefEcommerceVpcPrivateSubnet1SubnetED9BECA1771DC8EC"
+   }
+  },
+  "ExportsOutputRefEcommerceVpcPrivateSubnet2Subnet046F3A4A73F28C03": {
+   "Value": {
+    "Ref": "EcommerceVpcPrivateSubnet2Subnet046F3A4A"
+   },
+   "Export": {
+    "Name": "NetworkingStack:ExportsOutputRefEcommerceVpcPrivateSubnet2Subnet046F3A4A73F28C03"
+   }
+  },
+  "ExportsOutputFnGetAttLambdaSecurityGroup0BD9FC99GroupId34A98CFB": {
+   "Value": {
+    "Fn::GetAtt": [
+     "LambdaSecurityGroup0BD9FC99",
+     "GroupId"
+    ]
+   },
+   "Export": {
+    "Name": "NetworkingStack:ExportsOutputFnGetAttLambdaSecurityGroup0BD9FC99GroupId34A98CFB"
+   }
+  }
+ },
+ "Conditions": {
+  "CDKMetadataAvailable": {
+   "Fn::Or": [
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "af-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-northwest-1"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "il-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "sa-east-1"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-west-2"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

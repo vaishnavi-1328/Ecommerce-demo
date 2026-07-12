@@ -1,0 +1,32 @@
+{
+  "version": "36.0.0",
+  "files": {
+    "f917396796eb3f83098f0ef32e3d38a0d75ddece58d94ad9ddffa5cf720d4805": {
+      "source": {
+        "path": "asset.f917396796eb3f83098f0ef32e3d38a0d75ddece58d94ad9ddffa5cf720d4805",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "current_account-current_region": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "f917396796eb3f83098f0ef32e3d38a0d75ddece58d94ad9ddffa5cf720d4805.zip",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    },
+    "87fb62c0c6d3a0afd5c2e1bdae36287e46e4e01b6d4024ca5daa23ec9388a0cb": {
+      "source": {
+        "path": "GlueStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-current_region": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "87fb62c0c6d3a0afd5c2e1bdae36287e46e4e01b6d4024ca5daa23ec9388a0cb.json",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

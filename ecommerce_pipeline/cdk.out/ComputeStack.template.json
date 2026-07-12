@@ -1,0 +1,1007 @@
+{
+ "Resources": {
+  "DepsLayerA0D7F79A": {
+   "Type": "AWS::Lambda::LayerVersion",
+   "Properties": {
+    "CompatibleRuntimes": [
+     "python3.11"
+    ],
+    "Content": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "04f9f27c8e67248cd1ced0cd5c6d4ae2c71caa90f0ad51e9394a354bf74092a9.zip"
+    },
+    "Description": "psycopg2-binary, pandas, faker shared layer"
+   },
+   "Metadata": {
+    "aws:cdk:path": "ComputeStack/DepsLayer/Resource",
+    "aws:asset:path": "asset.04f9f27c8e67248cd1ced0cd5c6d4ae2c71caa90f0ad51e9394a354bf74092a9",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Content"
+   }
+  },
+  "DataGeneratorFnServiceRoleCA441D80": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "ComputeStack/DataGeneratorFn/ServiceRole/Resource"
+   }
+  },
+  "DataGeneratorFnServiceRoleDefaultPolicy883E880E": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "kinesis:ListShards",
+        "kinesis:PutRecord",
+        "kinesis:PutRecords"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "StreamingStack:ExportsOutputFnGetAttOrdersStreamArn5F1288AA"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "DataGeneratorFnServiceRoleDefaultPolicy883E880E",
+    "Roles": [
+     {
+      "Ref": "DataGeneratorFnServiceRoleCA441D80"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "ComputeStack/DataGeneratorFn/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "DataGeneratorFn5E9C5472": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "3a2cdf118971acf4c8ec5d6d9c8c4cca685efd3a3e1000a6d90c8ad442faf0ea.zip"
+    },
+    "Description": "Generates fake e-commerce orders and writes to Kinesis",
+    "Environment": {
+     "Variables": {
+      "STREAM_NAME": {
+       "Fn::Select": [
+        1,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "StreamingStack:ExportsOutputFnGetAttOrdersStreamArn5F1288AA"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "RAW_BUCKET": {
+       "Fn::ImportValue": "StorageStack:ExportsOutputRefRawBucket0C3EE094D6333DF9"
+      },
+      "PROCESSED_BUCKET": {
+       "Fn::ImportValue": "StorageStack:ExportsOutputRefProcessedBucketDE59930C4CEBF45D"
+      },
+      "KPIS_TABLE": {
+       "Fn::ImportValue": "StorageStack:ExportsOutputRefLiveKpisTableA3D8D0C432ED4DF0"
+      },
+      "DB_SECRET_ARN": {
+       "Fn::ImportValue": "DatabaseStack:ExportsOutputRefDbCredentials798065DEB60EE37A"
+      }
+     }
+    },
+    "FunctionName": "ecommerce-data-generator",
+    "Handler": "data_generator.handler",
+    "Layers": [
+     {
+      "Ref": "DepsLayerA0D7F79A"
+     }
+    ],
+    "MemorySize": 256,
+    "Role": {
+     "Fn::GetAtt": [
+      "DataGeneratorFnServiceRoleCA441D80",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.11",
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "Timeout": 30
+   },
+   "DependsOn": [
+    "DataGeneratorFnServiceRoleDefaultPolicy883E880E",
+    "DataGeneratorFnServiceRoleCA441D80"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "ComputeStack/DataGeneratorFn/Resource",
+    "aws:asset:path": "asset.3a2cdf118971acf4c8ec5d6d9c8c4cca685efd3a3e1000a6d90c8ad442faf0ea",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "StreamProcessorFnServiceRole797F797A": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "ComputeStack/StreamProcessorFn/ServiceRole/Resource"
+   }
+  },
+  "StreamProcessorFnServiceRoleDefaultPolicy9253469E": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "kinesis:DescribeStream",
+        "kinesis:DescribeStreamConsumer",
+        "kinesis:DescribeStreamSummary",
+        "kinesis:GetRecords",
+        "kinesis:GetShardIterator",
+        "kinesis:ListShards",
+        "kinesis:ListStreams",
+        "kinesis:SubscribeToShard"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "StreamingStack:ExportsOutputFnGetAttOrdersStreamArn5F1288AA"
+       }
+      },
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "StorageStack:ExportsOutputFnGetAttProcessedBucketDE59930CArn662A1615"
+        },
+        {
+         "Fn::ImportValue": "StorageStack:ExportsOutputFnGetAttRawBucket0C3EE094ArnD2F95F99"
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "StorageStack:ExportsOutputFnGetAttProcessedBucketDE59930CArn662A1615"
+           },
+           "/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::ImportValue": "StorageStack:ExportsOutputFnGetAttRawBucket0C3EE094ArnD2F95F99"
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:BatchWriteItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "StorageStack:ExportsOutputFnGetAttLiveKpisTableA3D8D0C4Arn81162D7F"
+        },
+        {
+         "Ref": "AWS::NoValue"
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "DatabaseStack:ExportsOutputRefDbCredentials798065DEB60EE37A"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "StreamProcessorFnServiceRoleDefaultPolicy9253469E",
+    "Roles": [
+     {
+      "Ref": "StreamProcessorFnServiceRole797F797A"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "ComputeStack/StreamProcessorFn/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "StreamProcessorFn43B9CBDE": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "6e554c33b8458454eaaeb1c56a2ecc9504fce75e4751242dca8aad687b17033c.zip"
+    },
+    "Description": "Processes Kinesis records: S3 raw dump + DynamoDB KPIs + RDS",
+    "Environment": {
+     "Variables": {
+      "STREAM_NAME": {
+       "Fn::Select": [
+        1,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "StreamingStack:ExportsOutputFnGetAttOrdersStreamArn5F1288AA"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "RAW_BUCKET": {
+       "Fn::ImportValue": "StorageStack:ExportsOutputRefRawBucket0C3EE094D6333DF9"
+      },
+      "PROCESSED_BUCKET": {
+       "Fn::ImportValue": "StorageStack:ExportsOutputRefProcessedBucketDE59930C4CEBF45D"
+      },
+      "KPIS_TABLE": {
+       "Fn::ImportValue": "StorageStack:ExportsOutputRefLiveKpisTableA3D8D0C432ED4DF0"
+      },
+      "DB_SECRET_ARN": {
+       "Fn::ImportValue": "DatabaseStack:ExportsOutputRefDbCredentials798065DEB60EE37A"
+      }
+     }
+    },
+    "FunctionName": "ecommerce-stream-processor",
+    "Handler": "stream_processor.handler",
+    "Layers": [
+     {
+      "Ref": "DepsLayerA0D7F79A"
+     }
+    ],
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "StreamProcessorFnServiceRole797F797A",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.11",
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::ImportValue": "NetworkingStack:ExportsOutputFnGetAttLambdaSecurityGroup0BD9FC99GroupId34A98CFB"
+      }
+     ],
+     "SubnetIds": [
+      {
+       "Fn::ImportValue": "NetworkingStack:ExportsOutputRefEcommerceVpcPrivateSubnet1SubnetED9BECA1771DC8EC"
+      },
+      {
+       "Fn::ImportValue": "NetworkingStack:ExportsOutputRefEcommerceVpcPrivateSubnet2Subnet046F3A4A73F28C03"
+      }
+     ]
+    }
+   },
+   "DependsOn": [
+    "StreamProcessorFnServiceRoleDefaultPolicy9253469E",
+    "StreamProcessorFnServiceRole797F797A"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "ComputeStack/StreamProcessorFn/Resource",
+    "aws:asset:path": "asset.6e554c33b8458454eaaeb1c56a2ecc9504fce75e4751242dca8aad687b17033c",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "StreamProcessorFnKinesisEventSourceStreamingStackOrdersStreamRef9B9BACBA04D53132": {
+   "Type": "AWS::Lambda::EventSourceMapping",
+   "Properties": {
+    "BatchSize": 100,
+    "BisectBatchOnFunctionError": true,
+    "EventSourceArn": {
+     "Fn::ImportValue": "StreamingStack:ExportsOutputFnGetAttOrdersStreamArn5F1288AA"
+    },
+    "FunctionName": {
+     "Ref": "StreamProcessorFn43B9CBDE"
+    },
+    "FunctionResponseTypes": [
+     "ReportBatchItemFailures"
+    ],
+    "MaximumRetryAttempts": 2,
+    "StartingPosition": "TRIM_HORIZON"
+   },
+   "Metadata": {
+    "aws:cdk:path": "ComputeStack/StreamProcessorFn/KinesisEventSource:StreamingStackOrdersStreamRef9B9BACBA/Resource"
+   }
+  },
+  "ApiHandlerFnServiceRole70F766AA": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "ComputeStack/ApiHandlerFn/ServiceRole/Resource"
+   }
+  },
+  "ApiHandlerFnServiceRoleDefaultPolicyD7EC04EB": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::ImportValue": "StorageStack:ExportsOutputFnGetAttLiveKpisTableA3D8D0C4Arn81162D7F"
+        },
+        {
+         "Ref": "AWS::NoValue"
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "ApiHandlerFnServiceRoleDefaultPolicyD7EC04EB",
+    "Roles": [
+     {
+      "Ref": "ApiHandlerFnServiceRole70F766AA"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "ComputeStack/ApiHandlerFn/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "ApiHandlerFn96B5BE01": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "55faa99d334bd1b96cc8b3deb2ec6f3db37d04da9010ecd0db69b747ac3df5fa.zip"
+    },
+    "Description": "API handler: returns live KPIs from DynamoDB",
+    "Environment": {
+     "Variables": {
+      "STREAM_NAME": {
+       "Fn::Select": [
+        1,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "StreamingStack:ExportsOutputFnGetAttOrdersStreamArn5F1288AA"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "RAW_BUCKET": {
+       "Fn::ImportValue": "StorageStack:ExportsOutputRefRawBucket0C3EE094D6333DF9"
+      },
+      "PROCESSED_BUCKET": {
+       "Fn::ImportValue": "StorageStack:ExportsOutputRefProcessedBucketDE59930C4CEBF45D"
+      },
+      "KPIS_TABLE": {
+       "Fn::ImportValue": "StorageStack:ExportsOutputRefLiveKpisTableA3D8D0C432ED4DF0"
+      },
+      "DB_SECRET_ARN": {
+       "Fn::ImportValue": "DatabaseStack:ExportsOutputRefDbCredentials798065DEB60EE37A"
+      }
+     }
+    },
+    "FunctionName": "ecommerce-api-handler",
+    "Handler": "api_handler.handler",
+    "Layers": [
+     {
+      "Ref": "DepsLayerA0D7F79A"
+     }
+    ],
+    "MemorySize": 128,
+    "Role": {
+     "Fn::GetAtt": [
+      "ApiHandlerFnServiceRole70F766AA",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.11",
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "Timeout": 10
+   },
+   "DependsOn": [
+    "ApiHandlerFnServiceRoleDefaultPolicyD7EC04EB",
+    "ApiHandlerFnServiceRole70F766AA"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "ComputeStack/ApiHandlerFn/Resource",
+    "aws:asset:path": "asset.55faa99d334bd1b96cc8b3deb2ec6f3db37d04da9010ecd0db69b747ac3df5fa",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/2VQQW7CQAx8C/eN25JKnAGVE6hRkLgiszFgkuxGsbdVFOXvzQZUteI0nrFHM/Ic3t4X8DrDb0lsUSYVn6DfK9rSjNKxr7A+FQj9FjtqD9QKe2fWZ/ePb4Kz+lj8zh9f5HTvQ2tph03D7hLXz+pgJD2iCKnAMsLIYRVsSbpCIcNYQ5/7iqJ9wsxXbLtI79MwmMk41r7EmJxkCogXn0GboJP1j7r2ruDYcjBZp1fvXtLxD5DObsKctMEp1wT5HX8AXBf2pSMBAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "ComputeStack/CDKMetadata/Default"
+   },
+   "Condition": "CDKMetadataAvailable"
+  }
+ },
+ "Outputs": {
+  "DataGeneratorArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "DataGeneratorFn5E9C5472",
+     "Arn"
+    ]
+   }
+  },
+  "StreamProcessorArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "StreamProcessorFn43B9CBDE",
+     "Arn"
+    ]
+   }
+  },
+  "ApiHandlerArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "ApiHandlerFn96B5BE01",
+     "Arn"
+    ]
+   }
+  },
+  "ExportsOutputFnGetAttDataGeneratorFn5E9C5472Arn7FEC2753": {
+   "Value": {
+    "Fn::GetAtt": [
+     "DataGeneratorFn5E9C5472",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "ComputeStack:ExportsOutputFnGetAttDataGeneratorFn5E9C5472Arn7FEC2753"
+   }
+  },
+  "ExportsOutputFnGetAttApiHandlerFn96B5BE01ArnCED79370": {
+   "Value": {
+    "Fn::GetAtt": [
+     "ApiHandlerFn96B5BE01",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "ComputeStack:ExportsOutputFnGetAttApiHandlerFn96B5BE01ArnCED79370"
+   }
+  },
+  "ExportsOutputRefDataGeneratorFn5E9C54725DD6E466": {
+   "Value": {
+    "Ref": "DataGeneratorFn5E9C5472"
+   },
+   "Export": {
+    "Name": "ComputeStack:ExportsOutputRefDataGeneratorFn5E9C54725DD6E466"
+   }
+  },
+  "ExportsOutputRefStreamProcessorFn43B9CBDEAA451ECF": {
+   "Value": {
+    "Ref": "StreamProcessorFn43B9CBDE"
+   },
+   "Export": {
+    "Name": "ComputeStack:ExportsOutputRefStreamProcessorFn43B9CBDEAA451ECF"
+   }
+  }
+ },
+ "Conditions": {
+  "CDKMetadataAvailable": {
+   "Fn::Or": [
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "af-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-northwest-1"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "il-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "sa-east-1"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-west-2"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

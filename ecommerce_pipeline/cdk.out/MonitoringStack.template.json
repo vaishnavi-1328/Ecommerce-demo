@@ -1,0 +1,772 @@
+{
+ "Resources": {
+  "AlertsTopic3414BE91": {
+   "Type": "AWS::SNS::Topic",
+   "Properties": {
+    "DisplayName": "E-Commerce Pipeline Alerts",
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "TopicName": "ecommerce-pipeline-alerts"
+   },
+   "Metadata": {
+    "aws:cdk:path": "MonitoringStack/AlertsTopic/Resource"
+   }
+  },
+  "AlertsTopicvaish13281gmailcom5AE2E643": {
+   "Type": "AWS::SNS::Subscription",
+   "Properties": {
+    "Endpoint": "vaish13281@gmail.com",
+    "Protocol": "email",
+    "TopicArn": {
+     "Ref": "AlertsTopic3414BE91"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MonitoringStack/AlertsTopic/vaish13281@gmail.com/Resource"
+   }
+  },
+  "GeneratorErrorAlarmF3DCCE98": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "AlertsTopic3414BE91"
+     }
+    ],
+    "AlarmDescription": "Data generator Lambda is throwing errors",
+    "AlarmName": "ecommerce-generator-errors",
+    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+    "Dimensions": [
+     {
+      "Name": "FunctionName",
+      "Value": {
+       "Fn::ImportValue": "ComputeStack:ExportsOutputRefDataGeneratorFn5E9C54725DD6E466"
+      }
+     }
+    ],
+    "EvaluationPeriods": 1,
+    "MetricName": "Errors",
+    "Namespace": "AWS/Lambda",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "Threshold": 5,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "MonitoringStack/GeneratorErrorAlarm/Resource"
+   }
+  },
+  "ProcessorErrorAlarm65727A1E": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "AlertsTopic3414BE91"
+     }
+    ],
+    "AlarmDescription": "Stream processor Lambda is throwing errors",
+    "AlarmName": "ecommerce-processor-errors",
+    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+    "Dimensions": [
+     {
+      "Name": "FunctionName",
+      "Value": {
+       "Fn::ImportValue": "ComputeStack:ExportsOutputRefStreamProcessorFn43B9CBDEAA451ECF"
+      }
+     }
+    ],
+    "EvaluationPeriods": 1,
+    "MetricName": "Errors",
+    "Namespace": "AWS/Lambda",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "Threshold": 3,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "MonitoringStack/ProcessorErrorAlarm/Resource"
+   }
+  },
+  "KinesisIteratorAgeAlarmB75CFC95": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "AlertsTopic3414BE91"
+     }
+    ],
+    "AlarmDescription": "Kinesis consumer is falling behind - risk of data loss",
+    "AlarmName": "ecommerce-kinesis-iterator-age",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "Dimensions": [
+     {
+      "Name": "StreamName",
+      "Value": {
+       "Fn::Select": [
+        1,
+        {
+         "Fn::Split": [
+          "/",
+          {
+           "Fn::Select": [
+            5,
+            {
+             "Fn::Split": [
+              ":",
+              {
+               "Fn::ImportValue": "StreamingStack:ExportsOutputFnGetAttOrdersStreamArn5F1288AA"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "EvaluationPeriods": 2,
+    "MetricName": "GetRecords.IteratorAgeMilliseconds",
+    "Namespace": "AWS/Kinesis",
+    "Period": 300,
+    "Statistic": "Maximum",
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "Threshold": 3600000,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "MonitoringStack/KinesisIteratorAgeAlarm/Resource"
+   }
+  },
+  "ProcessorThrottleAlarm032D17FF": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "AlertsTopic3414BE91"
+     }
+    ],
+    "AlarmDescription": "Stream processor is being throttled - check concurrency limit",
+    "AlarmName": "ecommerce-processor-throttles",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "Dimensions": [
+     {
+      "Name": "FunctionName",
+      "Value": {
+       "Fn::ImportValue": "ComputeStack:ExportsOutputRefStreamProcessorFn43B9CBDEAA451ECF"
+      }
+     }
+    ],
+    "EvaluationPeriods": 1,
+    "MetricName": "Throttles",
+    "Namespace": "AWS/Lambda",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "cost-center",
+      "Value": "learning"
+     },
+     {
+      "Key": "environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "owner",
+      "Value": "data-engineering"
+     },
+     {
+      "Key": "project",
+      "Value": "ecommerce-pipeline"
+     }
+    ],
+    "Threshold": 10,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "MonitoringStack/ProcessorThrottleAlarm/Resource"
+   }
+  },
+  "PipelineDashboard73DF2104": {
+   "Type": "AWS::CloudWatch::Dashboard",
+   "Properties": {
+    "DashboardBody": {
+     "Fn::Join": [
+      "",
+      [
+       "{\"widgets\":[{\"type\":\"text\",\"width\":24,\"height\":2,\"x\":0,\"y\":0,\"properties\":{\"markdown\":\"# E-Commerce Data Pipeline\\nReal-time streaming + batch ETL monitoring\"}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":0,\"y\":2,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Lambda Invocations\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/Lambda\",\"Invocations\",\"FunctionName\",\"",
+       {
+        "Fn::ImportValue": "ComputeStack:ExportsOutputRefDataGeneratorFn5E9C54725DD6E466"
+       },
+       "\",{\"label\":\"Data Generator\",\"stat\":\"Sum\"}],[\"AWS/Lambda\",\"Invocations\",\"FunctionName\",\"",
+       {
+        "Fn::ImportValue": "ComputeStack:ExportsOutputRefStreamProcessorFn43B9CBDEAA451ECF"
+       },
+       "\",{\"label\":\"Stream Processor\",\"stat\":\"Sum\"}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":12,\"y\":2,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Lambda Errors\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/Lambda\",\"Errors\",\"FunctionName\",\"",
+       {
+        "Fn::ImportValue": "ComputeStack:ExportsOutputRefDataGeneratorFn5E9C54725DD6E466"
+       },
+       "\",{\"color\":\"#d62728\",\"label\":\"Generator Errors\",\"stat\":\"Sum\"}],[\"AWS/Lambda\",\"Errors\",\"FunctionName\",\"",
+       {
+        "Fn::ImportValue": "ComputeStack:ExportsOutputRefStreamProcessorFn43B9CBDEAA451ECF"
+       },
+       "\",{\"color\":\"#ff7f0e\",\"label\":\"Processor Errors\",\"stat\":\"Sum\"}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":0,\"y\":8,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Kinesis Stream — Records Processed\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/Kinesis\",\"GetRecords.Records\",\"StreamName\",\"",
+       {
+        "Fn::Select": [
+         1,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::Select": [
+             5,
+             {
+              "Fn::Split": [
+               ":",
+               {
+                "Fn::ImportValue": "StreamingStack:ExportsOutputFnGetAttOrdersStreamArn5F1288AA"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "\",{\"label\":\"Records Read\",\"stat\":\"Sum\"}],[\"AWS/Kinesis\",\"IncomingRecords\",\"StreamName\",\"",
+       {
+        "Fn::Select": [
+         1,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::Select": [
+             5,
+             {
+              "Fn::Split": [
+               ":",
+               {
+                "Fn::ImportValue": "StreamingStack:ExportsOutputFnGetAttOrdersStreamArn5F1288AA"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "\",{\"label\":\"Records Written\",\"stat\":\"Sum\"}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":12,\"y\":8,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Kinesis — Iterator Age (Consumer Lag)\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/Kinesis\",\"GetRecords.IteratorAgeMilliseconds\",\"StreamName\",\"",
+       {
+        "Fn::Select": [
+         1,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::Select": [
+             5,
+             {
+              "Fn::Split": [
+               ":",
+               {
+                "Fn::ImportValue": "StreamingStack:ExportsOutputFnGetAttOrdersStreamArn5F1288AA"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "\",{\"color\":\"#ff7f0e\",\"label\":\"Max Iterator Age (ms)\",\"stat\":\"Maximum\"}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":0,\"y\":14,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Stream Processor Duration (ms)\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/Lambda\",\"Duration\",\"FunctionName\",\"",
+       {
+        "Fn::ImportValue": "ComputeStack:ExportsOutputRefStreamProcessorFn43B9CBDEAA451ECF"
+       },
+       "\",{\"label\":\"p50\",\"stat\":\"p50\"}],[\"AWS/Lambda\",\"Duration\",\"FunctionName\",\"",
+       {
+        "Fn::ImportValue": "ComputeStack:ExportsOutputRefStreamProcessorFn43B9CBDEAA451ECF"
+       },
+       "\",{\"color\":\"#ff7f0e\",\"label\":\"p95\",\"stat\":\"p95\"}],[\"AWS/Lambda\",\"Duration\",\"FunctionName\",\"",
+       {
+        "Fn::ImportValue": "ComputeStack:ExportsOutputRefStreamProcessorFn43B9CBDEAA451ECF"
+       },
+       "\",{\"color\":\"#d62728\",\"label\":\"p99\",\"stat\":\"p99\"}]],\"yAxis\":{}}},{\"type\":\"alarm\",\"width\":12,\"height\":6,\"x\":12,\"y\":14,\"properties\":{\"title\":\"Alarm Status\",\"alarms\":[\"",
+       {
+        "Fn::GetAtt": [
+         "GeneratorErrorAlarmF3DCCE98",
+         "Arn"
+        ]
+       },
+       "\",\"",
+       {
+        "Fn::GetAtt": [
+         "ProcessorErrorAlarm65727A1E",
+         "Arn"
+        ]
+       },
+       "\",\"",
+       {
+        "Fn::GetAtt": [
+         "KinesisIteratorAgeAlarmB75CFC95",
+         "Arn"
+        ]
+       },
+       "\",\"",
+       {
+        "Fn::GetAtt": [
+         "ProcessorThrottleAlarm032D17FF",
+         "Arn"
+        ]
+       },
+       "\"]}}]}"
+      ]
+     ]
+    },
+    "DashboardName": "ecommerce-pipeline"
+   },
+   "Metadata": {
+    "aws:cdk:path": "MonitoringStack/PipelineDashboard/Resource"
+   }
+  },
+  "ProjectBudget": {
+   "Type": "AWS::Budgets::Budget",
+   "Properties": {
+    "Budget": {
+     "BudgetLimit": {
+      "Amount": 80,
+      "Unit": "USD"
+     },
+     "BudgetName": "ecommerce-pipeline-monthly",
+     "BudgetType": "COST",
+     "CostFilters": {
+      "TagKeyValue": [
+       "user:project$ecommerce-pipeline"
+      ]
+     },
+     "CostTypes": {
+      "IncludeSubscription": true,
+      "IncludeTax": true,
+      "UseBlended": false
+     },
+     "TimeUnit": "MONTHLY"
+    },
+    "NotificationsWithSubscribers": [
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "ACTUAL",
+       "Threshold": 50,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": "your-email@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     },
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "ACTUAL",
+       "Threshold": 80,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": "your-email@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     },
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "ACTUAL",
+       "Threshold": 100,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": "your-email@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MonitoringStack/ProjectBudget"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/02PywrCMBBFv8V9Oj4quNa6V1r3kpd2bJuUZEKR0H+3MSCu5tzDhcvsYLs/wGbFJ19I1RU9CogNcdmxRd2jNx7izY4oWfUwGZogvHQ4ElqT7H+emextUBMn2UI89twNqZLhzH0rLHcqqV+YmQjqqcnDYk9fnFPhEmgMlKjW3gYndeLKGoV56fqm1pp1ubwA5erlEQsXDOGgoc73A5+QYBzeAAAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "MonitoringStack/CDKMetadata/Default"
+   },
+   "Condition": "CDKMetadataAvailable"
+  }
+ },
+ "Outputs": {
+  "DashboardUrl": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "AWS::Region"
+      },
+      ".console.aws.amazon.com/cloudwatch/home#dashboards:name=ecommerce-pipeline"
+     ]
+    ]
+   }
+  },
+  "AlertsTopicArn": {
+   "Value": {
+    "Ref": "AlertsTopic3414BE91"
+   }
+  }
+ },
+ "Conditions": {
+  "CDKMetadataAvailable": {
+   "Fn::Or": [
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "af-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-northwest-1"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "il-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "sa-east-1"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-west-2"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

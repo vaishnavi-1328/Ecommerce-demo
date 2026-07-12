@@ -1,0 +1,1706 @@
+{
+  "version": "36.0.0",
+  "artifacts": {
+    "NetworkingStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "NetworkingStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "NetworkingStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://unknown-account/unknown-region",
+      "properties": {
+        "templateFile": "NetworkingStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "cost-center": "learning",
+          "environment": "dev",
+          "owner": "data-engineering",
+          "project": "ecommerce-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/817454bbfe45cfcd2c632fbbb529d7aa3d5bdeec0b10869119abf98cbfb22adf.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "NetworkingStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-lookup-role-${AWS::AccountId}-${AWS::Region}",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "NetworkingStack.assets"
+      ],
+      "metadata": {
+        "/NetworkingStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "cost-center",
+                "Value": "learning"
+              },
+              {
+                "Key": "environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "owner",
+                "Value": "data-engineering"
+              },
+              {
+                "Key": "project",
+                "Value": "ecommerce-pipeline"
+              }
+            ]
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpc78AAEAE5"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PublicSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPublicSubnet1SubnetB145D7E5"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PublicSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPublicSubnet1RouteTableD5A03AE0"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PublicSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPublicSubnet1RouteTableAssociationB630962B"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PublicSubnet1/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPublicSubnet1DefaultRoute072E30F5"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PublicSubnet1/EIP": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPublicSubnet1EIP780973CA"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PublicSubnet1/NATGateway": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPublicSubnet1NATGatewayD5FD7E84"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PublicSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPublicSubnet2SubnetE5A084B1"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PublicSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPublicSubnet2RouteTableE414BF62"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PublicSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPublicSubnet2RouteTableAssociation3662D2EB"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PublicSubnet2/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPublicSubnet2DefaultRoute3C194132"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PrivateSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPrivateSubnet1SubnetED9BECA1"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PrivateSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPrivateSubnet1RouteTableB6B97B89"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PrivateSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPrivateSubnet1RouteTableAssociation349E4465"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PrivateSubnet1/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPrivateSubnet1DefaultRouteE32A0075"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PrivateSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPrivateSubnet2Subnet046F3A4A"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PrivateSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPrivateSubnet2RouteTable385A1511"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PrivateSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPrivateSubnet2RouteTableAssociation3FC0D9BE"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/PrivateSubnet2/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcPrivateSubnet2DefaultRouteC117F6B9"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/IsolatedSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcIsolatedSubnet1Subnet9D1A3C46"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/IsolatedSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcIsolatedSubnet1RouteTableD1B42712"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/IsolatedSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcIsolatedSubnet1RouteTableAssociation7982DF1B"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/IsolatedSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcIsolatedSubnet2Subnet7EDDB8A8"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/IsolatedSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcIsolatedSubnet2RouteTable3AEE4D1E"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/IsolatedSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcIsolatedSubnet2RouteTableAssociation8CB982E5"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/IGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcIGW880FA066"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/VPCGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcVPCGWDA085CCE"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/RestrictDefaultSecurityGroupCustomResource/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcRestrictDefaultSecurityGroupCustomResource07FE5724"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/S3Endpoint/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcS3EndpointF0B68CB5"
+          }
+        ],
+        "/NetworkingStack/EcommerceVpc/DynamoDbEndpoint/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceVpcDynamoDbEndpointBFFC7B03"
+          }
+        ],
+        "/NetworkingStack/LatestNodeRuntimeMap": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LatestNodeRuntimeMap"
+          }
+        ],
+        "/NetworkingStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0"
+          }
+        ],
+        "/NetworkingStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E"
+          }
+        ],
+        "/NetworkingStack/LambdaSecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaSecurityGroup0BD9FC99"
+          }
+        ],
+        "/NetworkingStack/RdsSecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RdsSecurityGroup632A77E4"
+          }
+        ],
+        "/NetworkingStack/RdsSecurityGroup/from NetworkingStackLambdaSecurityGroupC5D75F15:5432": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RdsSecurityGroupfromNetworkingStackLambdaSecurityGroupC5D75F155432CE1FF76F"
+          }
+        ],
+        "/NetworkingStack/VpcId": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcId"
+          }
+        ],
+        "/NetworkingStack/VpcCidr": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcCidr"
+          }
+        ],
+        "/NetworkingStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/NetworkingStack/CDKMetadata/Condition": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadataAvailable"
+          }
+        ],
+        "/NetworkingStack/Exports/Output{\"Ref\":\"EcommerceVpcIsolatedSubnet1Subnet9D1A3C46\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefEcommerceVpcIsolatedSubnet1Subnet9D1A3C46E68F132F"
+          }
+        ],
+        "/NetworkingStack/Exports/Output{\"Ref\":\"EcommerceVpcIsolatedSubnet2Subnet7EDDB8A8\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefEcommerceVpcIsolatedSubnet2Subnet7EDDB8A80B6FB103"
+          }
+        ],
+        "/NetworkingStack/Exports/Output{\"Fn::GetAtt\":[\"RdsSecurityGroup632A77E4\",\"GroupId\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttRdsSecurityGroup632A77E4GroupId9D343172"
+          }
+        ],
+        "/NetworkingStack/Exports/Output{\"Ref\":\"EcommerceVpcPrivateSubnet1SubnetED9BECA1\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefEcommerceVpcPrivateSubnet1SubnetED9BECA1771DC8EC"
+          }
+        ],
+        "/NetworkingStack/Exports/Output{\"Ref\":\"EcommerceVpcPrivateSubnet2Subnet046F3A4A\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefEcommerceVpcPrivateSubnet2Subnet046F3A4A73F28C03"
+          }
+        ],
+        "/NetworkingStack/Exports/Output{\"Fn::GetAtt\":[\"LambdaSecurityGroup0BD9FC99\",\"GroupId\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttLambdaSecurityGroup0BD9FC99GroupId34A98CFB"
+          }
+        ],
+        "/NetworkingStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/NetworkingStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "NetworkingStack"
+    },
+    "StorageStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "StorageStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "StorageStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://unknown-account/unknown-region",
+      "properties": {
+        "templateFile": "StorageStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "cost-center": "learning",
+          "environment": "dev",
+          "owner": "data-engineering",
+          "project": "ecommerce-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/a859e079d027b25e358a88776c1b8080db979adbb3933b5616b57771181b9615.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "StorageStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-lookup-role-${AWS::AccountId}-${AWS::Region}",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "StorageStack.assets"
+      ],
+      "metadata": {
+        "/StorageStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "cost-center",
+                "Value": "learning"
+              },
+              {
+                "Key": "environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "owner",
+                "Value": "data-engineering"
+              },
+              {
+                "Key": "project",
+                "Value": "ecommerce-pipeline"
+              }
+            ]
+          }
+        ],
+        "/StorageStack/RawBucket/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RawBucket0C3EE094"
+          }
+        ],
+        "/StorageStack/RawBucket/Policy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RawBucketPolicy61C50A52"
+          }
+        ],
+        "/StorageStack/RawBucket/AutoDeleteObjectsCustomResource/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RawBucketAutoDeleteObjectsCustomResource4CB74628"
+          }
+        ],
+        "/StorageStack/LatestNodeRuntimeMap": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LatestNodeRuntimeMap"
+          }
+        ],
+        "/StorageStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092"
+          }
+        ],
+        "/StorageStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F"
+          }
+        ],
+        "/StorageStack/ProcessedBucket/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProcessedBucketDE59930C"
+          }
+        ],
+        "/StorageStack/ProcessedBucket/Policy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProcessedBucketPolicyAB48A58F"
+          }
+        ],
+        "/StorageStack/ProcessedBucket/AutoDeleteObjectsCustomResource/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProcessedBucketAutoDeleteObjectsCustomResource37647078"
+          }
+        ],
+        "/StorageStack/GlueScriptsBucket/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GlueScriptsBucketCD60B14C"
+          }
+        ],
+        "/StorageStack/GlueScriptsBucket/Policy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GlueScriptsBucketPolicyEBE0FD6F"
+          }
+        ],
+        "/StorageStack/GlueScriptsBucket/AutoDeleteObjectsCustomResource/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GlueScriptsBucketAutoDeleteObjectsCustomResource5EF6A9DF"
+          }
+        ],
+        "/StorageStack/LiveKpisTable": [
+          {
+            "type": "aws:cdk:hasPhysicalName",
+            "data": {
+              "Ref": "LiveKpisTableA3D8D0C4"
+            }
+          }
+        ],
+        "/StorageStack/LiveKpisTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LiveKpisTableA3D8D0C4"
+          }
+        ],
+        "/StorageStack/RawBucketName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RawBucketName"
+          }
+        ],
+        "/StorageStack/ProcessedBucketName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProcessedBucketName"
+          }
+        ],
+        "/StorageStack/ScriptsBucketName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ScriptsBucketName"
+          }
+        ],
+        "/StorageStack/KpisTableName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "KpisTableName"
+          }
+        ],
+        "/StorageStack/KpisTableArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "KpisTableArn"
+          }
+        ],
+        "/StorageStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/StorageStack/CDKMetadata/Condition": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadataAvailable"
+          }
+        ],
+        "/StorageStack/Exports/Output{\"Ref\":\"RawBucket0C3EE094\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefRawBucket0C3EE094D6333DF9"
+          }
+        ],
+        "/StorageStack/Exports/Output{\"Ref\":\"ProcessedBucketDE59930C\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefProcessedBucketDE59930C4CEBF45D"
+          }
+        ],
+        "/StorageStack/Exports/Output{\"Ref\":\"LiveKpisTableA3D8D0C4\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefLiveKpisTableA3D8D0C432ED4DF0"
+          }
+        ],
+        "/StorageStack/Exports/Output{\"Fn::GetAtt\":[\"RawBucket0C3EE094\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttRawBucket0C3EE094ArnD2F95F99"
+          }
+        ],
+        "/StorageStack/Exports/Output{\"Fn::GetAtt\":[\"ProcessedBucketDE59930C\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttProcessedBucketDE59930CArn662A1615"
+          }
+        ],
+        "/StorageStack/Exports/Output{\"Fn::GetAtt\":[\"LiveKpisTableA3D8D0C4\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttLiveKpisTableA3D8D0C4Arn81162D7F"
+          }
+        ],
+        "/StorageStack/Exports/Output{\"Fn::GetAtt\":[\"GlueScriptsBucketCD60B14C\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttGlueScriptsBucketCD60B14CArnE6ACB0CD"
+          }
+        ],
+        "/StorageStack/Exports/Output{\"Ref\":\"GlueScriptsBucketCD60B14C\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefGlueScriptsBucketCD60B14CE1376387"
+          }
+        ],
+        "/StorageStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/StorageStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "StorageStack"
+    },
+    "DatabaseStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "DatabaseStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "DatabaseStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://unknown-account/unknown-region",
+      "properties": {
+        "templateFile": "DatabaseStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "cost-center": "learning",
+          "environment": "dev",
+          "owner": "data-engineering",
+          "project": "ecommerce-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/869611ecdaea9eb98411565b46ab14df25b01ddd26c5005df86eabe7369b01bb.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "DatabaseStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-lookup-role-${AWS::AccountId}-${AWS::Region}",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "NetworkingStack",
+        "DatabaseStack.assets"
+      ],
+      "metadata": {
+        "/DatabaseStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "cost-center",
+                "Value": "learning"
+              },
+              {
+                "Key": "environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "owner",
+                "Value": "data-engineering"
+              },
+              {
+                "Key": "project",
+                "Value": "ecommerce-pipeline"
+              }
+            ]
+          }
+        ],
+        "/DatabaseStack/DbCredentials/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DbCredentials798065DE"
+          }
+        ],
+        "/DatabaseStack/DbCredentials/Attachment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DbCredentialsAttachmentD2151D4F"
+          }
+        ],
+        "/DatabaseStack/DbSubnetGroup/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DbSubnetGroup"
+          }
+        ],
+        "/DatabaseStack/EcommerceDb/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceDb1E0D6053"
+          }
+        ],
+        "/DatabaseStack/DbEndpoint": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DbEndpoint"
+          }
+        ],
+        "/DatabaseStack/DbPort": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DbPort"
+          }
+        ],
+        "/DatabaseStack/DbSecretArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DbSecretArn"
+          }
+        ],
+        "/DatabaseStack/DbInstanceIdentifier": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DbInstanceIdentifier"
+          }
+        ],
+        "/DatabaseStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/DatabaseStack/CDKMetadata/Condition": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadataAvailable"
+          }
+        ],
+        "/DatabaseStack/Exports/Output{\"Ref\":\"DbCredentials798065DE\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefDbCredentials798065DEB60EE37A"
+          }
+        ],
+        "/DatabaseStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/DatabaseStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "DatabaseStack"
+    },
+    "StreamingStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "StreamingStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "StreamingStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://unknown-account/unknown-region",
+      "properties": {
+        "templateFile": "StreamingStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "cost-center": "learning",
+          "environment": "dev",
+          "owner": "data-engineering",
+          "project": "ecommerce-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/f9aea3a4292a5b5a6fa60134d4d0bf62ff03e7674e490a1c081b4c0794586ad8.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "StreamingStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-lookup-role-${AWS::AccountId}-${AWS::Region}",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "StreamingStack.assets"
+      ],
+      "metadata": {
+        "/StreamingStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "cost-center",
+                "Value": "learning"
+              },
+              {
+                "Key": "environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "owner",
+                "Value": "data-engineering"
+              },
+              {
+                "Key": "project",
+                "Value": "ecommerce-pipeline"
+              }
+            ]
+          }
+        ],
+        "/StreamingStack/OrdersStream": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "OrdersStream"
+          }
+        ],
+        "/StreamingStack/StreamName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StreamName"
+          }
+        ],
+        "/StreamingStack/StreamArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StreamArn"
+          }
+        ],
+        "/StreamingStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/StreamingStack/CDKMetadata/Condition": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadataAvailable"
+          }
+        ],
+        "/StreamingStack/Exports/Output{\"Fn::GetAtt\":[\"OrdersStream\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttOrdersStreamArn5F1288AA"
+          }
+        ],
+        "/StreamingStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/StreamingStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "StreamingStack"
+    },
+    "ComputeStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "ComputeStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "ComputeStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://unknown-account/unknown-region",
+      "properties": {
+        "templateFile": "ComputeStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "cost-center": "learning",
+          "environment": "dev",
+          "owner": "data-engineering",
+          "project": "ecommerce-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/f22f4a8dd1a1fa2b15575c5c70f53deff04128348ab45a75ae55585f7ad21e6d.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "ComputeStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-lookup-role-${AWS::AccountId}-${AWS::Region}",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "NetworkingStack",
+        "StreamingStack",
+        "StorageStack",
+        "DatabaseStack",
+        "ComputeStack.assets"
+      ],
+      "metadata": {
+        "/ComputeStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "cost-center",
+                "Value": "learning"
+              },
+              {
+                "Key": "environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "owner",
+                "Value": "data-engineering"
+              },
+              {
+                "Key": "project",
+                "Value": "ecommerce-pipeline"
+              }
+            ]
+          }
+        ],
+        "/ComputeStack/DepsLayer/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DepsLayerA0D7F79A"
+          }
+        ],
+        "/ComputeStack/DataGeneratorFn/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DataGeneratorFnServiceRoleCA441D80"
+          }
+        ],
+        "/ComputeStack/DataGeneratorFn/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DataGeneratorFnServiceRoleDefaultPolicy883E880E"
+          }
+        ],
+        "/ComputeStack/DataGeneratorFn/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DataGeneratorFn5E9C5472"
+          }
+        ],
+        "/ComputeStack/StreamProcessorFn/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StreamProcessorFnServiceRole797F797A"
+          }
+        ],
+        "/ComputeStack/StreamProcessorFn/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StreamProcessorFnServiceRoleDefaultPolicy9253469E"
+          }
+        ],
+        "/ComputeStack/StreamProcessorFn/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StreamProcessorFn43B9CBDE"
+          }
+        ],
+        "/ComputeStack/StreamProcessorFn/KinesisEventSource:StreamingStackOrdersStreamRef9B9BACBA/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StreamProcessorFnKinesisEventSourceStreamingStackOrdersStreamRef9B9BACBA04D53132"
+          }
+        ],
+        "/ComputeStack/ApiHandlerFn/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiHandlerFnServiceRole70F766AA"
+          }
+        ],
+        "/ComputeStack/ApiHandlerFn/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiHandlerFnServiceRoleDefaultPolicyD7EC04EB"
+          }
+        ],
+        "/ComputeStack/ApiHandlerFn/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiHandlerFn96B5BE01"
+          }
+        ],
+        "/ComputeStack/DataGeneratorArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DataGeneratorArn"
+          }
+        ],
+        "/ComputeStack/StreamProcessorArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "StreamProcessorArn"
+          }
+        ],
+        "/ComputeStack/ApiHandlerArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiHandlerArn"
+          }
+        ],
+        "/ComputeStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/ComputeStack/CDKMetadata/Condition": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadataAvailable"
+          }
+        ],
+        "/ComputeStack/Exports/Output{\"Fn::GetAtt\":[\"DataGeneratorFn5E9C5472\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttDataGeneratorFn5E9C5472Arn7FEC2753"
+          }
+        ],
+        "/ComputeStack/Exports/Output{\"Fn::GetAtt\":[\"ApiHandlerFn96B5BE01\",\"Arn\"]}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputFnGetAttApiHandlerFn96B5BE01ArnCED79370"
+          }
+        ],
+        "/ComputeStack/Exports/Output{\"Ref\":\"DataGeneratorFn5E9C5472\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefDataGeneratorFn5E9C54725DD6E466"
+          }
+        ],
+        "/ComputeStack/Exports/Output{\"Ref\":\"StreamProcessorFn43B9CBDE\"}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ExportsOutputRefStreamProcessorFn43B9CBDEAA451ECF"
+          }
+        ],
+        "/ComputeStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/ComputeStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "ComputeStack"
+    },
+    "GlueStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "GlueStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "GlueStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://unknown-account/unknown-region",
+      "properties": {
+        "templateFile": "GlueStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "cost-center": "learning",
+          "environment": "dev",
+          "owner": "data-engineering",
+          "project": "ecommerce-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/87fb62c0c6d3a0afd5c2e1bdae36287e46e4e01b6d4024ca5daa23ec9388a0cb.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "GlueStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-lookup-role-${AWS::AccountId}-${AWS::Region}",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "StorageStack",
+        "GlueStack.assets"
+      ],
+      "metadata": {
+        "/GlueStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "cost-center",
+                "Value": "learning"
+              },
+              {
+                "Key": "environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "owner",
+                "Value": "data-engineering"
+              },
+              {
+                "Key": "project",
+                "Value": "ecommerce-pipeline"
+              }
+            ]
+          }
+        ],
+        "/GlueStack/GlueRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GlueRoleDEDFFD2C"
+          }
+        ],
+        "/GlueStack/GlueRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GlueRoleDefaultPolicy83D85957"
+          }
+        ],
+        "/GlueStack/GlueDatabase": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GlueDatabase"
+          }
+        ],
+        "/GlueStack/RawDataCrawler": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RawDataCrawler"
+          }
+        ],
+        "/GlueStack/ProcessedDataCrawler": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProcessedDataCrawler"
+          }
+        ],
+        "/GlueStack/OrdersEtlJob": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "OrdersEtlJob"
+          }
+        ],
+        "/GlueStack/DimensionEtlJob": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DimensionEtlJob"
+          }
+        ],
+        "/GlueStack/EventBridgeGlueRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EventBridgeGlueRole506A6996"
+          }
+        ],
+        "/GlueStack/EventBridgeGlueRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EventBridgeGlueRoleDefaultPolicy7F1C0FC5"
+          }
+        ],
+        "/GlueStack/RawCrawlerSchedule/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RawCrawlerSchedule0303C782"
+          }
+        ],
+        "/GlueStack/RawCrawlerSchedule/AllowEventRuleGlueStackRawCrawlerScheduleRawCrawlerScheduleTarget0HandlerBC09B452": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RawCrawlerScheduleAllowEventRuleGlueStackRawCrawlerScheduleRawCrawlerScheduleTarget0HandlerBC09B4529FF67610"
+          }
+        ],
+        "/GlueStack/LatestNodeRuntimeMap": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LatestNodeRuntimeMap"
+          }
+        ],
+        "/GlueStack/AWSb4cf1abd4e4f4bc699441af7ccd9ec37/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AWSb4cf1abd4e4f4bc699441af7ccd9ec37ServiceRole9FFE9C50"
+          }
+        ],
+        "/GlueStack/AWSb4cf1abd4e4f4bc699441af7ccd9ec37/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AWSb4cf1abd4e4f4bc699441af7ccd9ec37ServiceRoleDefaultPolicy4D43A7C1"
+          }
+        ],
+        "/GlueStack/AWSb4cf1abd4e4f4bc699441af7ccd9ec37/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AWSb4cf1abd4e4f4bc699441af7ccd9ec371511E620"
+          }
+        ],
+        "/GlueStack/EtlJobSchedule/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EtlJobScheduleB92230CD"
+          }
+        ],
+        "/GlueStack/EtlJobSchedule/AllowEventRuleGlueStackEtlJobScheduleEtlJobScheduleTarget0Handler9E1520A0": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EtlJobScheduleAllowEventRuleGlueStackEtlJobScheduleEtlJobScheduleTarget0Handler9E1520A04EF039FC"
+          }
+        ],
+        "/GlueStack/ProcessedCrawlerSchedule/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProcessedCrawlerSchedule0FA36F55"
+          }
+        ],
+        "/GlueStack/ProcessedCrawlerSchedule/AllowEventRuleGlueStackProcessedCrawlerScheduleProcessedCrawlerScheduleTarget0Handler390D0538": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProcessedCrawlerScheduleAllowEventRuleGlueStackProcessedCrawlerScheduleProcessedCrawlerScheduleTarget0Handler390D0538BD7B050A"
+          }
+        ],
+        "/GlueStack/GlueDatabaseName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GlueDatabaseName"
+          }
+        ],
+        "/GlueStack/RawCrawlerName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "RawCrawlerName"
+          }
+        ],
+        "/GlueStack/ProcessedCrawlerName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProcessedCrawlerName"
+          }
+        ],
+        "/GlueStack/OrdersEtlJobName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "OrdersEtlJobName"
+          }
+        ],
+        "/GlueStack/DimensionEtlJobName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DimensionEtlJobName"
+          }
+        ],
+        "/GlueStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/GlueStack/CDKMetadata/Condition": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadataAvailable"
+          }
+        ],
+        "/GlueStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/GlueStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "GlueStack"
+    },
+    "ApiStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "ApiStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "ApiStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://unknown-account/unknown-region",
+      "properties": {
+        "templateFile": "ApiStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "cost-center": "learning",
+          "environment": "dev",
+          "owner": "data-engineering",
+          "project": "ecommerce-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/25d3e2f286629c4b61663ae0520ce4d48a2e9822900ea95d1a199e6fbe912b36.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "ApiStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-lookup-role-${AWS::AccountId}-${AWS::Region}",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "ComputeStack",
+        "ApiStack.assets"
+      ],
+      "metadata": {
+        "/ApiStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "cost-center",
+                "Value": "learning"
+              },
+              {
+                "Key": "environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "owner",
+                "Value": "data-engineering"
+              },
+              {
+                "Key": "project",
+                "Value": "ecommerce-pipeline"
+              }
+            ]
+          }
+        ],
+        "/ApiStack/DashboardBucket/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DashboardBucket5758873D"
+          }
+        ],
+        "/ApiStack/DashboardBucket/Policy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DashboardBucketPolicy899268BC"
+          }
+        ],
+        "/ApiStack/DashboardBucket/AutoDeleteObjectsCustomResource/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DashboardBucketAutoDeleteObjectsCustomResource0A022D13"
+          }
+        ],
+        "/ApiStack/LatestNodeRuntimeMap": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LatestNodeRuntimeMap"
+          }
+        ],
+        "/ApiStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092"
+          }
+        ],
+        "/ApiStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F"
+          }
+        ],
+        "/ApiStack/EcommerceApi/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceApi0765794B"
+          }
+        ],
+        "/ApiStack/EcommerceApi/DefaultStage/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceApiDefaultStage8D468790"
+          }
+        ],
+        "/ApiStack/EcommerceApi/POST--generate/GeneratorIntegration/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceApiPOSTgenerateGeneratorIntegrationE19CE156"
+          }
+        ],
+        "/ApiStack/EcommerceApi/POST--generate/GeneratorIntegration-Permission": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceApiPOSTgenerateGeneratorIntegrationPermission04D7CC88"
+          }
+        ],
+        "/ApiStack/EcommerceApi/POST--generate/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceApiPOSTgenerateCAF08066"
+          }
+        ],
+        "/ApiStack/EcommerceApi/GET--generate/GeneratorIntegration-Permission": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceApiGETgenerateGeneratorIntegrationPermission7E88B788"
+          }
+        ],
+        "/ApiStack/EcommerceApi/GET--generate/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceApiGETgenerate509F3238"
+          }
+        ],
+        "/ApiStack/EcommerceApi/GET--health/KpiIntegration/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceApiGEThealthKpiIntegration0C788945"
+          }
+        ],
+        "/ApiStack/EcommerceApi/GET--health/KpiIntegration-Permission": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceApiGEThealthKpiIntegrationPermission46483DE3"
+          }
+        ],
+        "/ApiStack/EcommerceApi/GET--health/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceApiGEThealth76EE6E9E"
+          }
+        ],
+        "/ApiStack/EcommerceApi/GET--kpis/KpiIntegration-Permission": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceApiGETkpisKpiIntegrationPermission7D955E17"
+          }
+        ],
+        "/ApiStack/EcommerceApi/GET--kpis/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceApiGETkpis94883B33"
+          }
+        ],
+        "/ApiStack/EcommerceApi/GET--kpis--history/KpiIntegration-Permission": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceApiGETkpishistoryKpiIntegrationPermissionFCEEBAE9"
+          }
+        ],
+        "/ApiStack/EcommerceApi/GET--kpis--history/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EcommerceApiGETkpishistoryC92DC16D"
+          }
+        ],
+        "/ApiStack/DashboardOAI/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DashboardOAI5F48FF7D"
+          }
+        ],
+        "/ApiStack/DashboardDistribution/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DashboardDistributionD4569E0E"
+          }
+        ],
+        "/ApiStack/ApiEndpoint": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiEndpoint"
+          }
+        ],
+        "/ApiStack/DashboardUrl": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DashboardUrl"
+          }
+        ],
+        "/ApiStack/CloudFrontDistributionId": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CloudFrontDistributionId"
+          }
+        ],
+        "/ApiStack/DashboardBucketName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DashboardBucketName"
+          }
+        ],
+        "/ApiStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/ApiStack/CDKMetadata/Condition": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadataAvailable"
+          }
+        ],
+        "/ApiStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/ApiStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "ApiStack"
+    },
+    "MonitoringStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "MonitoringStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "MonitoringStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://unknown-account/unknown-region",
+      "properties": {
+        "templateFile": "MonitoringStack.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "cost-center": "learning",
+          "environment": "dev",
+          "owner": "data-engineering",
+          "project": "ecommerce-pipeline"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/908d085604c2eb8dd08aaf6b50c98182fbd7f646ddbe2868262155f8e9ae3a7b.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "MonitoringStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-lookup-role-${AWS::AccountId}-${AWS::Region}",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "ComputeStack",
+        "StreamingStack",
+        "MonitoringStack.assets"
+      ],
+      "metadata": {
+        "/MonitoringStack": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "cost-center",
+                "Value": "learning"
+              },
+              {
+                "Key": "environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "owner",
+                "Value": "data-engineering"
+              },
+              {
+                "Key": "project",
+                "Value": "ecommerce-pipeline"
+              }
+            ]
+          }
+        ],
+        "/MonitoringStack/AlertsTopic/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AlertsTopic3414BE91"
+          }
+        ],
+        "/MonitoringStack/AlertsTopic/vaish13281@gmail.com/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AlertsTopicvaish13281gmailcom5AE2E643"
+          }
+        ],
+        "/MonitoringStack/GeneratorErrorAlarm/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GeneratorErrorAlarmF3DCCE98"
+          }
+        ],
+        "/MonitoringStack/ProcessorErrorAlarm/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProcessorErrorAlarm65727A1E"
+          }
+        ],
+        "/MonitoringStack/KinesisIteratorAgeAlarm/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "KinesisIteratorAgeAlarmB75CFC95"
+          }
+        ],
+        "/MonitoringStack/ProcessorThrottleAlarm/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProcessorThrottleAlarm032D17FF"
+          }
+        ],
+        "/MonitoringStack/PipelineDashboard/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PipelineDashboard73DF2104"
+          }
+        ],
+        "/MonitoringStack/ProjectBudget": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ProjectBudget"
+          }
+        ],
+        "/MonitoringStack/DashboardUrl": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DashboardUrl"
+          }
+        ],
+        "/MonitoringStack/AlertsTopicArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AlertsTopicArn"
+          }
+        ],
+        "/MonitoringStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/MonitoringStack/CDKMetadata/Condition": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadataAvailable"
+          }
+        ],
+        "/MonitoringStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/MonitoringStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "MonitoringStack"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "NetworkingStack": {
+    "ExportsOutputRefEcommerceVpcIsolatedSubnet1Subnet9D1A3C46E68F132F": "subnet-0a138be3f74536fb5",
+    "ExportsOutputRefEcommerceVpcPrivateSubnet2Subnet046F3A4A73F28C03": "subnet-006eb230dd58bc0c0",
+    "ExportsOutputRefEcommerceVpcIsolatedSubnet2Subnet7EDDB8A80B6FB103": "subnet-0b9a7b148e4177a0b",
+    "VpcId": "vpc-04a2297bb66bf51ff",
+    "VpcCidr": "10.0.0.0/16",
+    "ExportsOutputFnGetAttRdsSecurityGroup632A77E4GroupId9D343172": "sg-0ff3a3caef0a8c154",
+    "ExportsOutputRefEcommerceVpcPrivateSubnet1SubnetED9BECA1771DC8EC": "subnet-0beb1485039b198ac",
+    "ExportsOutputFnGetAttLambdaSecurityGroup0BD9FC99GroupId34A98CFB": "sg-07b0e3700e251c1b0"
+  },
+  "StorageStack": {
+    "ExportsOutputFnGetAttLiveKpisTableA3D8D0C4Arn81162D7F": "arn:aws:dynamodb:us-east-1:406460435205:table/live_kpis",
+    "RawBucketName": "ecommerce-raw-406460435205-us-east-1",
+    "ScriptsBucketName": "ecommerce-glue-scripts-406460435205-us-east-1",
+    "KpisTableName": "live_kpis",
+    "ProcessedBucketName": "ecommerce-processed-406460435205-us-east-1",
+    "ExportsOutputFnGetAttGlueScriptsBucketCD60B14CArnE6ACB0CD": "arn:aws:s3:::ecommerce-glue-scripts-406460435205-us-east-1",
+    "ExportsOutputRefProcessedBucketDE59930C4CEBF45D": "ecommerce-processed-406460435205-us-east-1",
+    "KpisTableArn": "arn:aws:dynamodb:us-east-1:406460435205:table/live_kpis",
+    "ExportsOutputFnGetAttProcessedBucketDE59930CArn662A1615": "arn:aws:s3:::ecommerce-processed-406460435205-us-east-1",
+    "ExportsOutputRefLiveKpisTableA3D8D0C432ED4DF0": "live_kpis",
+    "ExportsOutputFnGetAttRawBucket0C3EE094ArnD2F95F99": "arn:aws:s3:::ecommerce-raw-406460435205-us-east-1",
+    "ExportsOutputRefGlueScriptsBucketCD60B14CE1376387": "ecommerce-glue-scripts-406460435205-us-east-1",
+    "ExportsOutputRefRawBucket0C3EE094D6333DF9": "ecommerce-raw-406460435205-us-east-1"
+  },
+  "StreamingStack": {
+    "StreamName": "ecommerce-orders-stream",
+    "StreamArn": "arn:aws:kinesis:us-east-1:406460435205:stream/ecommerce-orders-stream",
+    "ExportsOutputFnGetAttOrdersStreamArn5F1288AA": "arn:aws:kinesis:us-east-1:406460435205:stream/ecommerce-orders-stream"
+  },
+  "DatabaseStack": {
+    "DbInstanceIdentifier": "ecommerce-db",
+    "DbEndpoint": "ecommerce-db.c4be44qow6dk.us-east-1.rds.amazonaws.com",
+    "DbSecretArn": "arn:aws:secretsmanager:us-east-1:406460435205:secret:ecommerce/rds/credentials-ibL5wF",
+    "DbPort": "5432",
+    "ExportsOutputRefDbCredentials798065DEB60EE37A": "arn:aws:secretsmanager:us-east-1:406460435205:secret:ecommerce/rds/credentials-ibL5wF"
+  },
+  "GlueStack": {
+    "OrdersEtlJobName": "ecommerce-orders-etl",
+    "RawCrawlerName": "ecommerce-raw-crawler",
+    "DimensionEtlJobName": "ecommerce-dimension-etl",
+    "GlueDatabaseName": "ecommerce_db",
+    "ProcessedCrawlerName": "ecommerce-processed-crawler"
+  },
+  "ComputeStack": {
+    "ExportsOutputFnGetAttDataGeneratorFn5E9C5472Arn7FEC2753": "arn:aws:lambda:us-east-1:406460435205:function:ecommerce-data-generator",
+    "StreamProcessorArn": "arn:aws:lambda:us-east-1:406460435205:function:ecommerce-stream-processor",
+    "ExportsOutputRefStreamProcessorFn43B9CBDEAA451ECF": "ecommerce-stream-processor",
+    "ExportsOutputRefDataGeneratorFn5E9C54725DD6E466": "ecommerce-data-generator",
+    "ApiHandlerArn": "arn:aws:lambda:us-east-1:406460435205:function:ecommerce-api-handler",
+    "DataGeneratorArn": "arn:aws:lambda:us-east-1:406460435205:function:ecommerce-data-generator"
+  },
+  "ApiStack": {
+    "DashboardBucketName": "ecommerce-dashboard-406460435205-us-east-1",
+    "CloudFrontDistributionId": "E2PI32JUKLQN6T",
+    "ApiEndpoint": "https://mcyi1l22pb.execute-api.us-east-1.amazonaws.com",
+    "DashboardUrl": "https://dgqwyl2itgvvd.cloudfront.net"
+  },
+  "MonitoringStack": {
+    "AlertsTopicArn": "arn:aws:sns:us-east-1:406460435205:ecommerce-pipeline-alerts",
+    "DashboardUrl": "https://us-east-1.console.aws.amazon.com/cloudwatch/home#dashboards:name=ecommerce-pipeline"
+  }
+}

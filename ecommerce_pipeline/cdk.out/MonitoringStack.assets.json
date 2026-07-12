@@ -1,0 +1,19 @@
+{
+  "version": "36.0.0",
+  "files": {
+    "908d085604c2eb8dd08aaf6b50c98182fbd7f646ddbe2868262155f8e9ae3a7b": {
+      "source": {
+        "path": "MonitoringStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-current_region": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "908d085604c2eb8dd08aaf6b50c98182fbd7f646ddbe2868262155f8e9ae3a7b.json",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}
